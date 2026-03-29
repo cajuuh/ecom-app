@@ -14,17 +14,21 @@ export const useCartStore = create<CartStore>((set) => ({
   items: [],
   addItem: (product) => {
     set((state) => {
+      // Usa o id pra verificar se o produto já existe no carrinho do usuário
       const itemIndex = state.items.findIndex((item) => item.id === product.id);
 
       if (itemIndex < 0) {
+        // Se for um item novo, adiciona ao final do array com quantidade 1
         return {
           items: [...state.items, { ...product, quantity: 1 }],
         };
       }
 
+      // Para itens que já existem clona o array para evitar mutação direta do estado
       const updatedItems = [...state.items];
       const currentItem = updatedItems[itemIndex];
 
+      // Incrementa a quantidade do item existente
       updatedItems[itemIndex] = {
         ...currentItem,
         quantity: currentItem.quantity + 1,
