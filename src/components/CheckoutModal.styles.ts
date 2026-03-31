@@ -61,7 +61,7 @@ export const styles = StyleSheet.create({
     lineHeight: 22,
   },
   checkoutFooter: {
-    padding: 50,
+    padding: 35,
     borderTopWidth: 1,
     borderColor: "#e2e8f0",
     gap: 10,

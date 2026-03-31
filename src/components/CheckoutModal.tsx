@@ -116,11 +116,8 @@ export function CheckoutModal({ visible, total, onClose, onFinish }: CheckoutMod
                     ) : (
                         <>
                             <Text style={checkoutStyles.checkoutHint}>
-                                Fluxo de checkout demonstrativo para o assessment.
+                                Fluxo de checkout demonstrativo.
                             </Text>
-                            <Pressable onPress={handleFinishTrigger} style={checkoutStyles.primaryButton}>
-                                <Text style={checkoutStyles.primaryButtonText}>Finalizar compra</Text>
-                            </Pressable>
                         </>
                     )}
                 </View>
